@@ -1,0 +1,22 @@
+'use client';
+import { createContext, useCallback, useContext, useRef, useState } from 'react';
+
+const Ctx = createContext<(msg: string) => void>(() => {});
+export const useToast = () => useContext(Ctx);
+
+export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const [msg, setMsg] = useState('');
+  const t = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const show = useCallback((m: string) => {
+    clearTimeout(t.current);
+    setMsg(m);
+    t.current = setTimeout(() => setMsg(''), 2600);
+  }, []);
+  return (
+    <Ctx.Provider value={show}>
+      {children}
+      <div aria-live="polite" className="sr">{msg}</div>
+      {msg && <div className="toast" key={msg + Date.now()}>{msg}</div>}
+    </Ctx.Provider>
+  );
+}
