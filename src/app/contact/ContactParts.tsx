@@ -18,8 +18,8 @@ export function CopyAddress() {
 export function Hours() {
   const s = useOpenStatus();
   return (
-    <div className="info hours" style={{ overflow: 'hidden' }}>
-      <div className="eb" style={{ fontSize: 11, paddingTop: 16 }}>Store timings</div>
+    <div className="info hours glass" style={{ overflow: 'hidden' }} data-rv="">
+      <div className="eb" style={{ fontSize: 11, paddingTop: 16, paddingBottom: 4 }}>Store timings</div>
       {HOURS.map((h, i) => (
         <div key={h.day} className={s?.todayIdx === i ? 'today' : ''}>
           <span>{h.day}{s?.todayIdx === i ? ' (today)' : ''}</span><span>{h.label}</span>
@@ -50,7 +50,7 @@ function Done({ title, text, again }: { title: string; text: string; again: () =
 function validate(name: string, phone: string): Errs {
   const e: Errs = {};
   if (!name.trim()) e.name = 'Please enter your name';
-  if (!okPhone(phone)) e.phone = 'Enter a valid 10-digit mobile';
+  if (!okPhone(phone)) e.phone = 'Please enter a 10-digit mobile number';
   return e;
 }
 
@@ -91,7 +91,7 @@ function Enquiry() {
     toast('Enquiry sent');
   };
 
-  if (ref) return <Done title={`Thank you, ${name.trim()}!`} text={`Your enquiry ${ref} for ${interest.toLowerCase()} is ready in WhatsApp. Press send there, and we will reply on ${phone.trim()} today.`} again={() => { setRef(''); setName(''); setPhone(''); setMsg(''); }} />;
+  if (ref) return <Done title={`Thank you, ${name.trim()}!`} text={`Your enquiry ${ref} about ${interest.toLowerCase()} is ready in WhatsApp. Press send there and we will reply on ${phone.trim()} the same day.`} again={() => { setRef(''); setName(''); setPhone(''); setMsg(''); }} />;
 
   return (
     <form onSubmit={submit} noValidate className="stack pg" style={{ gap: 12 }}>
@@ -108,10 +108,10 @@ function Enquiry() {
         </div>
       </fieldset>
       <label className="field">Message (optional)
-        <textarea className="in" rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Design, budget or occasion" style={{ resize: 'none' }} />
+        <textarea className="in" rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="For example: bridal set for a February wedding, budget around ₹3 lakh" style={{ resize: 'none' }} />
       </label>
-      <button type="submit" className="gold btn" style={{ marginTop: 4 }}>Send enquiry</button>
-      <span className="muted" style={{ fontSize: 12, textAlign: 'center' }}>Opens WhatsApp with your details filled in. We never share your number.</span>
+      <button type="submit" className="gold btn" style={{ marginTop: 4 }}>Send enquiry on WhatsApp <span className="arr">→</span></button>
+      <span className="muted" style={{ fontSize: 12.5, textAlign: 'center' }}>Sending opens WhatsApp with your details filled in. Your number is used only to reply to you.</span>
     </form>
   );
 }
@@ -149,7 +149,7 @@ function Visit() {
     toast('Visit booked');
   };
 
-  if (done && chosen) return <Done title="Visit booked!" text={`${name.trim()}, we will keep ${chosen.wd} ${chosen.dd} ${chosen.mon} at ${slot} for you. Press send in WhatsApp to confirm.`} again={() => setDone(false)} />;
+  if (done && chosen) return <Done title="Visit booked!" text={`${name.trim()}, your slot is ${chosen.wd} ${chosen.dd} ${chosen.mon} at ${slot}. Press send in WhatsApp to confirm it, and we will have your chosen designs ready.`} again={() => setDone(false)} />;
 
   return (
     <form onSubmit={submit} noValidate className="stack pg" style={{ gap: 14 }}>
@@ -167,7 +167,7 @@ function Visit() {
       </div>
       <span className="err">{err.slot}</span>
       <NamePhone {...{ name, phone, setName, setPhone, err, clear }} />
-      <button type="submit" className="gold btn">Confirm my visit</button>
+      <button type="submit" className="gold btn">Confirm my visit <span className="arr">→</span></button>
     </form>
   );
 }
@@ -176,8 +176,11 @@ export function Forms() {
   const params = useSearchParams();
   const [tab, setTab] = useState(params.get('tab') === 'visit' ? 'visit' : 'enq');
   return (
-    <div className="form-panel st3">
+    <div className="form-panel glass st3">
+      <div className="h3" style={{ marginBottom: 6 }}>{tab === 'enq' ? 'Ask us anything' : 'Book a store visit'}</div>
+      <p className="muted j" style={{ margin: '0 0 18px', fontSize: 14.5 }}>{tab === 'enq' ? 'Tell us what you are looking for. We reply on WhatsApp or call you back, as you prefer.' : 'Pick a day and time. Your chosen designs will be ready at the counter when you arrive.'}</p>
       <div className="tabs" role="tablist" aria-label="Contact options">
+        <span className={'pill' + (tab === 'visit' ? ' r' : '')} aria-hidden="true" />
         <button role="tab" aria-selected={tab === 'enq'} onClick={() => setTab('enq')}>Send enquiry</button>
         <button role="tab" aria-selected={tab === 'visit'} onClick={() => setTab('visit')}>Book a visit</button>
       </div>

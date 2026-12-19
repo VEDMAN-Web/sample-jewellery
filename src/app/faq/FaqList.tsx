@@ -13,33 +13,31 @@ export default function FaqList() {
 
   return (
     <>
-      <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', marginBottom: 28 }}>
-        <span className="eb st1">Help</span>
-        <h1 className="h1 serif st2">Questions we hear often</h1>
-        <label className="st3" style={{ width: '100%', maxWidth: 520 }}>
+      <div className="filters glass" style={{ justifyContent: 'center' }}>
+        <label style={{ width: '100%', maxWidth: 520 }}>
           <span className="sr">Search questions</span>
-          <input className="in" type="search" placeholder="Search, e.g. HUID, exchange, price" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="in" type="search" placeholder="Search: HUID, exchange, price…" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
-      </div>
-      <div className="chips" role="tablist" aria-label="Topics" style={{ justifyContent: 'center', marginBottom: 22 }}>
-        {TOPICS.map((t) => (
-          <button key={t} role="tab" aria-selected={topic === t} className={'chip' + (topic === t ? ' on' : '')} onClick={() => { setTopic(t); setOpen(-1); }}>{t}</button>
-        ))}
+        <div className="chips" role="tablist" aria-label="Topics" style={{ justifyContent: 'center' }}>
+          {TOPICS.map((t) => (
+            <button key={t} role="tab" aria-selected={topic === t} className={'chip' + (topic === t ? ' on' : '')} onClick={() => { setTopic(t); setOpen(-1); }}>{t}</button>
+          ))}
+        </div>
       </div>
       <div className="stack" style={{ gap: 12 }}>
-        {list.map((f) => (
-          <div className="faq-item pg" key={f.i}>
+        {list.map((f, n) => (
+          <div className={'faq-item' + (open === f.i ? ' open' : '')} key={f.i} data-rv="" style={{ ['--i' as string]: n % 6 }}>
             <button className="faq-q" aria-expanded={open === f.i} onClick={() => setOpen(open === f.i ? -1 : f.i)}>
               {f.q}<span className="pm" aria-hidden="true">+</span>
             </button>
             <div className={'acc' + (open === f.i ? ' open' : '')}><div><p className="faq-a j">{f.a}</p></div></div>
           </div>
         ))}
-        {list.length === 0 && <div className="muted" style={{ textAlign: 'center', padding: 30 }}>No question matches. Ask us directly on WhatsApp.</div>}
+        {list.length === 0 && <div className="empty pg">No question matches &ldquo;{q}&rdquo;. Ask us directly on WhatsApp and we will answer the same day.</div>}
       </div>
-      <div className="soft-band" style={{ marginTop: 36, padding: 28, borderRadius: 22, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-        <div><div className="serif" style={{ fontSize: 26, fontWeight: 700 }}>Still have a question?</div><div className="muted" style={{ marginTop: 4 }}>We reply on WhatsApp the same day.</div></div>
-        <a className="gold btn" href={WA_HOME} target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <div className="soft-band" data-rv="" style={{ marginTop: 40, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+        <div><div className="h3">Still have a question?</div><div className="muted" style={{ marginTop: 6 }}>Send it on WhatsApp. We reply the same day during store hours.</div></div>
+        <a className="gold btn" href={WA_HOME} target="_blank" rel="noopener">Ask on WhatsApp <span className="arr">→</span></a>
       </div>
     </>
   );

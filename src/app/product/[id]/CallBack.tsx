@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { okPhone, waLink } from '@/lib/data';
 import { useToast } from '@/components/Toast';
+import { WaIcon } from '@/components/Icons';
 
 export default function CallBack({ productName, waHref, code }: { productName: string; waHref: string; code: string }) {
   const toast = useToast();
@@ -15,26 +16,26 @@ export default function CallBack({ productName, waHref, code }: { productName: s
     e.preventDefault();
     const er: typeof err = {};
     if (!name.trim()) er.name = 'Please enter your name';
-    if (!okPhone(phone)) er.phone = 'Enter a valid 10-digit mobile';
+    if (!okPhone(phone)) er.phone = 'Please enter a 10-digit mobile number';
     setErr(er);
     if (er.name || er.phone) return;
     window.open(waLink(`Call-back request (sample website)\nName: ${name.trim()}\nMobile: ${phone.trim()}\nDesign: ${productName} (${code})`), '_blank', 'noopener');
     setDone(true);
-    toast('Call back requested');
+    toast('Call-back requested');
   };
 
   return (
-    <>
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <a className="gold btn" href={waHref} target="_blank" rel="noopener" style={{ flex: '1 1 220px' }}>Ask today&apos;s price on WhatsApp</a>
-        <button className="btn ghost" onClick={() => setOpen(!open)} aria-expanded={open} style={{ flex: '1 1 160px' }}>{open ? 'Close' : 'Request a call back'}</button>
+    <div>
+      <div className="g2" style={{ gap: 10 }}>
+        <a className="btn btn-wa" href={waHref} target="_blank" rel="noopener"><WaIcon color="#fff" /> Ask today&apos;s price</a>
+        <button className="btn ghost" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Close' : 'Request a call-back'}</button>
       </div>
       <div className={'acc' + (open ? ' open' : '')}>
         <div>
           {done ? (
-            <div className="ok-box pg">Thank you, {name.trim()}. We will call you on {phone.trim()} within 2 hours about the {productName}.</div>
+            <div className="ok-box pg">Thank you, {name.trim()}. Press send in WhatsApp, and we will call you on {phone.trim()} about the {productName} within store hours.</div>
           ) : (
-            <form onSubmit={submit} noValidate className="form-card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, alignItems: 'end' }}>
+            <form onSubmit={submit} noValidate className="form-card glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, alignItems: 'end' }}>
               <label className="field">Your name
                 <input className={'in' + (err.name ? ' bad' : '')} value={name} onChange={(e) => { setName(e.target.value); setErr({ ...err, name: undefined }); }} placeholder="Full name" autoComplete="name" />
                 <span className="err">{err.name}</span>
@@ -43,11 +44,11 @@ export default function CallBack({ productName, waHref, code }: { productName: s
                 <input className={'in' + (err.phone ? ' bad' : '')} type="tel" inputMode="numeric" value={phone} onChange={(e) => { setPhone(e.target.value); setErr({ ...err, phone: undefined }); }} placeholder="10-digit mobile" autoComplete="tel" />
                 <span className="err">{err.phone}</span>
               </label>
-              <button type="submit" className="gold btn" style={{ marginBottom: 20 }}>Call me back</button>
+              <button type="submit" className="gold btn" style={{ marginBottom: 22 }}>Call me back</button>
             </form>
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
