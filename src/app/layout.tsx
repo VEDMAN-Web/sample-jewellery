@@ -15,10 +15,10 @@ const SITE = 'https://samplejewellery.sparkbetatech.com';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: 'Aarna Jewellers · Sample jewellery website by SparkBeta Tech', template: '%s · Aarna Jewellers (sample)' },
-  description: 'A working sample of the ₹4,999 Starter catalogue website for jewellers: 50 designs in 5 categories, WhatsApp enquiries, store visit booking and BIS hallmark details. Aarna Jewellers is a demo brand.',
+  description: 'A sample jewellery website design by SparkBeta Tech: 50 designs in 5 categories, WhatsApp enquiries, store visit booking and BIS hallmark details. Aarna Jewellers is a demo brand.',
   robots: { index: false, follow: false },
   icons: { icon: '/favicon.svg' },
-  openGraph: { title: 'Sample jewellery website · ₹4,999 Starter package', description: 'Tap through a real catalogue website for jewellers, made by SparkBeta Tech.', images: ['/og.jpg'], type: 'website' },
+  openGraph: { title: 'Sample jewellery website design · SparkBeta Tech', description: 'Tap through a sample jewellery website, made by SparkBeta Tech.', images: ['/og.jpg'], type: 'website' },
 };
 
 export const viewport: Viewport = { themeColor: '#FBF8F2', width: 'device-width', initialScale: 1 };
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ToastProvider>
           <div className="demo">
-            This is a sample website by SparkBeta Tech (₹4,999 Starter package). Aarna Jewellers is a demo brand.{' '}
+            This is a sample website design by SparkBeta Tech. Aarna Jewellers is a demo brand.{' '}
             <a href="https://jewellery.sparkbetatech.com" target="_blank" rel="noopener">Get one for your shop</a>
           </div>
           <div className="ticker" aria-hidden="true">

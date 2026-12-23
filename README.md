@@ -1,4 +1,4 @@
-# Sample jewellery website (₹4,999 Starter demo)
+# Sample jewellery website (design demo)
 
 Live: https://samplejewellery.sparkbetatech.com — demo brand "Aarna Jewellers".
 
